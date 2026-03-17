@@ -1,98 +1,202 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { router } from 'expo-router';
+import { Pressable, StyleSheet, View } from 'react-native';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
+import { PULSE } from '@/constants/theme';
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import { useThemeColor } from '@/hooks/use-theme-color';
 
 export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+  const backgroundColor = useThemeColor({}, 'background');
+  const cardBg = useThemeColor({}, 'card');
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
+  return (
+    <View style={[styles.container, { backgroundColor }]}>
+      <View style={styles.header}>
+        <View style={styles.logoRow}>
+          <View style={styles.logoAccent} />
+          <ThemedText style={styles.appName}>PULSE: RUN</ThemedText>
+        </View>
+      </View>
+
+      <View style={styles.cardsRow}>
+        <View style={[styles.card, { backgroundColor: cardBg }]}>
+          <ThemedText style={styles.cardLabel}>LAST RUN</ThemedText>
+          <ThemedText style={styles.cardValue}>
+            5.2 <ThemedText style={styles.cardUnit}>km</ThemedText>
+          </ThemedText>
+        </View>
+        <View style={[styles.card, { backgroundColor: cardBg }]}>
+          <ThemedText style={styles.cardLabel}>DANGER ZONES</ThemedText>
+          <ThemedText style={[styles.cardValue, styles.dangerValue]}>
+            03 <ThemedText style={styles.dangerUnit}>NEARBY</ThemedText>
+          </ThemedText>
+        </View>
+      </View>
+
+      <View style={styles.ctaSection}>
+        <Pressable
+          style={({ pressed }) => [
+            styles.startButton,
+            pressed && styles.startButtonPressed,
+          ]}
+          onPress={() => router.push('/(tabs)/run')}>
+          <View style={styles.playIcon} />
+          <ThemedText style={styles.startButtonLabel}>START RUN</ThemedText>
+        </Pressable>
+      </View>
+
+      <View style={styles.goalSection}>
+        <ThemedText style={styles.goalTitle}>WEEKLY SAFE-ROUTE GOAL</ThemedText>
+        <View style={styles.goalBarContainer}>
+          <View style={styles.goalBarBg}>
+            <View style={[styles.goalBarFill, { width: '75%' }]} />
+          </View>
+          <ThemedText style={styles.goalPercent}>75%</ThemedText>
+        </View>
+        <ThemedText style={styles.goalText}>
+          <ThemedText style={styles.goalCurrent}>15.0</ThemedText> / 20 km
         </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
+  container: {
+    flex: 1,
+    paddingHorizontal: 20,
+    paddingTop: 56,
+  },
+  header: {
+    marginBottom: 24,
+  },
+  logoRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  logoAccent: {
+    width: 4,
+    height: 28,
+    backgroundColor: PULSE.teal,
+    borderRadius: 2,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  appName: {
+    fontSize: 22,
+    fontWeight: '700',
+    color: PULSE.text,
+  },
+  cardsRow: {
+    flexDirection: 'row',
+    gap: 12,
+    marginBottom: 32,
+  },
+  card: {
+    flex: 1,
+    borderRadius: 12,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: PULSE.cardBorder,
+  },
+  cardLabel: {
+    fontSize: 12,
+    color: PULSE.textMuted,
+    marginBottom: 4,
+    letterSpacing: 0.5,
+  },
+  cardValue: {
+    fontSize: 24,
+    fontWeight: '700',
+    color: PULSE.text,
+  },
+  cardUnit: {
+    fontSize: 16,
+    fontWeight: '500',
+    color: PULSE.textMuted,
+  },
+  dangerValue: {
+    color: PULSE.red,
+  },
+  dangerUnit: {
+    color: PULSE.red,
+    opacity: 0.9,
+  },
+  ctaSection: {
+    alignItems: 'center',
+    marginBottom: 40,
+  },
+  startButton: {
+    width: 160,
+    height: 160,
+    borderRadius: 80,
+    backgroundColor: PULSE.teal,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 2,
+    borderColor: 'rgba(20, 184, 166, 0.4)',
+  },
+  startButtonPressed: {
+    opacity: 0.9,
+  },
+  playIcon: {
+    width: 0,
+    height: 0,
+    borderLeftWidth: 28,
+    borderTopWidth: 18,
+    borderBottomWidth: 18,
+    borderLeftColor: PULSE.text,
+    borderTopColor: 'transparent',
+    borderBottomColor: 'transparent',
+    marginBottom: 8,
+    marginLeft: 8,
+  },
+  startButtonLabel: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: PULSE.text,
+    letterSpacing: 0.5,
+  },
+  goalSection: {
+    paddingVertical: 16,
+  },
+  goalTitle: {
+    fontSize: 12,
+    color: PULSE.textMuted,
+    marginBottom: 10,
+    letterSpacing: 0.5,
+  },
+  goalBarContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    marginBottom: 6,
+  },
+  goalBarBg: {
+    flex: 1,
+    height: 10,
+    backgroundColor: PULSE.card,
+    borderRadius: 5,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: PULSE.cardBorder,
+  },
+  goalBarFill: {
+    height: '100%',
+    backgroundColor: PULSE.teal,
+    borderRadius: 4,
+  },
+  goalPercent: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: PULSE.teal,
+    minWidth: 36,
+  },
+  goalText: {
+    fontSize: 14,
+    color: PULSE.textMuted,
+  },
+  goalCurrent: {
+    fontWeight: '700',
+    color: PULSE.text,
   },
 });

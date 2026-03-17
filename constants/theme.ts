@@ -5,25 +5,51 @@
 
 import { Platform } from 'react-native';
 
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
+/** PULSE: run brand — teal = primary, red = danger */
+export const PULSE = {
+  teal: '#14b8a6',
+  tealDim: '#0d9488',
+  red: '#ef4444',
+  redDim: '#dc2626',
+  background: '#0a0a0a',
+  card: '#141414',
+  cardBorder: '#1f1f1f',
+  text: '#fafafa',
+  textMuted: '#a3a3a3',
+  safety: '#14b8a6',
+  alert: '#f59e0b',
+  danger: '#ef4444',
+} as const;
+
+const tintColorLight = PULSE.teal;
+const tintColorDark = PULSE.teal;
 
 export const Colors = {
   light: {
-    text: '#11181C',
-    background: '#fff',
+    text: '#0a0a0a',
+    background: '#fafafa',
     tint: tintColorLight,
-    icon: '#687076',
-    tabIconDefault: '#687076',
+    icon: '#737373',
+    tabIconDefault: '#737373',
     tabIconSelected: tintColorLight,
+    card: '#fff',
+    teal: PULSE.teal,
+    red: PULSE.red,
+    cardBorder: PULSE.cardBorder,
+    textMuted: PULSE.textMuted,
   },
   dark: {
-    text: '#ECEDEE',
-    background: '#151718',
+    text: PULSE.text,
+    background: PULSE.background,
     tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
+    icon: PULSE.textMuted,
+    tabIconDefault: PULSE.textMuted,
     tabIconSelected: tintColorDark,
+    card: PULSE.card,
+    teal: PULSE.teal,
+    red: PULSE.red,
+    cardBorder: PULSE.cardBorder,
+    textMuted: PULSE.textMuted,
   },
 };
 
